@@ -1,0 +1,215 @@
+(function () {
+  var S = window.SITE;
+  var RED = '#E3121B';
+  var FOLDER = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2.5h9A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"></path></svg>';
+  var CLOSE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function el(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
+  function videoCount(c) { var n = c.clips.filter(function (k) { return k.preview; }).length; return n + (n === 1 ? ' vídeo' : ' vídeos'); }
+
+  // ---------- Prévia ao passar o mouse ----------
+  function hoverPreview(card, media, src) {
+    if (!src) return;
+    var v = null;
+    card.addEventListener('mouseenter', function () {
+      v = document.createElement('video');
+      v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.style.cssText = 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: 1';
+      media.appendChild(v);
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+    card.addEventListener('mouseleave', function () { if (v) { v.pause(); v.remove(); v = null; } });
+  }
+
+  // ---------- Cartões de clientes ----------
+  var grid = document.getElementById('clients-grid');
+  S.clients.forEach(function (c, i) {
+    if (c.card === false) return;
+    var first = c.clips[0] || {};
+    var a = el(
+      '<a href="#clientes" class="c-card" style="position: relative; z-index: 41; display: block; text-decoration: none; color: #E6E6E6; border-radius: 18px; background: #121212; border: 1px solid #222222; overflow: hidden; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); backface-visibility: hidden">' +
+        '<div style="position: relative; aspect-ratio: 4 / 5; background: #1A1A1A; overflow: hidden">' +
+          (first.preview ? '<video src="' + esc(first.preview) + '" poster="' + esc(first.poster) + '" autoplay muted loop playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video>' : '') +
+          '<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 55%; background: linear-gradient(to top, rgba(5,5,5,0.92), rgba(5,5,5,0))"></div>' +
+          '<span style="position: absolute; left: 14px; top: 14px; font-size: 10px; font-weight: 600; letter-spacing: 1px; padding: 5px 9px; border-radius: 6px; background: ' + RED + '; color: #FFFFFF; text-transform: uppercase">' + esc(c.segment) + '</span>' +
+          '<div style="position: absolute; left: 18px; right: 18px; bottom: 16px">' +
+            '<div style="font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 120%; font-size: 30px; line-height: 1; text-transform: uppercase; color: #F5F5F5">' + esc(c.name) + '</div>' +
+            '<div style="font-size: 12px; color: #A6A6A6; margin-top: 6px">' + esc(videoCount(c)) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px">' +
+          '<span style="font-size: 13px; color: #A6A6A6">' + esc(c.tagline) + '</span>' +
+          '<span style="font-size: 13px; font-weight: 600; color: #F5F5F5; white-space: nowrap">Ver projeto →</span>' +
+        '</div>' +
+      '</a>'
+    );
+    a.addEventListener('click', function (e) { e.preventDefault(); openClient(i, 0); });
+    var v = a.querySelector('video'); if (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    grid.appendChild(a);
+  });
+
+  // ---------- Fileiras (Reels e Outros formatos) ----------
+  function folderBadge(item) {
+    if (item.ci === undefined) return '';
+    var n = S.clients[item.ci].clips.length;
+    if (n < 2) return '';
+    return '<span style="position: absolute; z-index: 2; right: 10px; top: 10px; display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: rgba(5,5,5,0.8); color: #F5F5F5">' + FOLDER + n + ' vídeos</span>';
+  }
+  function openItem(item) {
+    if (item.ci !== undefined) openClient(item.ci, item.cl || 0);
+    else if (item.full) openVideo(item);
+  }
+
+  var reelsRow = document.getElementById('reels-row');
+  S.reels.forEach(function (r) {
+    var a = el(
+      '<a href="#reels" class="v-card" style="position: relative; z-index: 41; flex: 0 0 200px; text-decoration: none; color: #E6E6E6">' +
+        '<div class="v-media" style="position: relative; aspect-ratio: 9 / 16; border-radius: 10px; background: #1A1A1A; overflow: hidden; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); backface-visibility: hidden">' +
+          (r.poster ? '<img src="' + esc(r.poster) + '" alt="' + esc(r.client) + '" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">' : '') +
+          '<span style="position: absolute; z-index: 2; left: 10px; top: 10px; font-size: 10px; font-weight: 600; letter-spacing: 1px; padding: 4px 8px; border-radius: 6px; background: ' + RED + '; color: #FFFFFF">' + esc(r.kind) + '</span>' +
+          folderBadge(r) +
+        '</div>' +
+        '<div style="font-size: 14px; font-weight: 600; margin-top: 10px">' + esc(r.client) + '</div>' +
+      '</a>'
+    );
+    a.addEventListener('click', function (e) { e.preventDefault(); openItem(r); });
+    hoverPreview(a, a.querySelector('.v-media'), r.preview);
+    reelsRow.appendChild(a);
+  });
+
+  var longsRow = document.getElementById('longs-row');
+  S.longs.forEach(function (v) {
+    var a = el(
+      '<a href="#videos" class="v-card" style="position: relative; z-index: 41; flex: 0 0 380px; text-decoration: none; color: #E6E6E6">' +
+        '<div class="v-media" style="position: relative; aspect-ratio: 16 / 9; border-radius: 10px; background: #1A1A1A; overflow: hidden; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); backface-visibility: hidden">' +
+          (v.poster ? '<img src="' + esc(v.poster) + '" alt="' + esc(v.client) + '" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">' : '') +
+          folderBadge(v) +
+        '</div>' +
+        '<div style="display: flex; justify-content: space-between; gap: 8px; margin-top: 10px">' +
+          '<span style="font-size: 14px; font-weight: 600">' + esc(v.client) + '</span>' +
+          '<span style="font-size: 12px; color: #A6A6A6">' + esc(v.kind) + '</span>' +
+        '</div>' +
+      '</a>'
+    );
+    a.addEventListener('click', function (e) { e.preventDefault(); openItem(v); });
+    hoverPreview(a, a.querySelector('.v-media'), v.preview);
+    longsRow.appendChild(a);
+  });
+
+  // ---------- Pasta do cliente ----------
+  var cmBox = document.getElementById('client-modal');
+  var lastFocus = null;
+  function closeClient() {
+    cmBox.innerHTML = '';
+    document.body.classList.remove('modal-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  function openClient(ci, clipIndex) {
+    lastFocus = document.activeElement;
+    var c = S.clients[ci];
+    var clip = c.clips[clipIndex] || {};
+    var wide = clip.ratio === '16 / 9';
+    var ratio = clip.ratio || '9 / 16';
+    var flex = wide ? '999 1 560px' : '0 1 380px';
+    var services = (c.services || []).map(function (sv) {
+      return '<span style="font-size: 12px; font-weight: 500; padding: 8px 14px; border-radius: 999px; border: 1px solid #3A3A3A; color: #E6E6E6">' + esc(sv) + '</span>';
+    }).join('');
+    var thumbs = '';
+    if (c.clips.length > 1) {
+      thumbs =
+        '<p style="margin: 64px 0 16px; display: flex; align-items: center; gap: 10px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; color: #F5F5F5">' + FOLDER.replace(/12/g, '20') + 'Mais vídeos de ' + esc(c.name) + ' <span style="font-family: Montserrat, sans-serif; font-weight: 500; font-size: 13px; color: #8A8A8A">' + c.clips.length + ' vídeos</span></p>' +
+        '<div style="display: flex; gap: 14px; overflow-x: auto; padding: 8px 6px 12px">' +
+        c.clips.map(function (k, j) {
+          var on = j === clipIndex;
+          var kr = k.ratio || '9 / 16';
+          var w = kr === '16 / 9' ? '267px' : '150px';
+          return '<button type="button" data-pick="' + j + '" style="flex: 0 0 ' + w + '; padding: 0; background: none; border: 0; cursor: pointer; text-align: left; color: #E6E6E6; font: 500 13px Montserrat, sans-serif">' +
+            '<span style="position: relative; display: block; aspect-ratio: ' + kr + '; border-radius: 10px; overflow: hidden; background: #1A1A1A; outline: 2px solid ' + (on ? RED : 'transparent') + '; outline-offset: 2px">' +
+              (k.poster ? '<img src="' + esc(k.poster) + '" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">' : '') +
+              '<span style="position: absolute; left: 8px; bottom: 8px; font-size: 10px; font-weight: 600; padding: 4px 7px; border-radius: 6px; background: rgba(5,5,5,0.75); color: #F5F5F5">' + (on ? '▶ Assistindo' : 'Assistir') + '</span>' +
+            '</span>' +
+            '<span style="display: block; margin-top: 8px">' + esc(k.title) + '</span>' +
+          '</button>';
+        }).join('') +
+        '</div>';
+    }
+    cmBox.innerHTML =
+      '<div role="dialog" aria-modal="true" aria-label="' + esc(c.name) + '" style="position: fixed; inset: 0; z-index: 60; background: rgba(5,5,5,0.97); overflow-y: auto">' +
+        '<button type="button" data-close aria-label="Fechar" style="position: fixed; top: 16px; right: 16px; z-index: 2; width: 48px; height: 48px; border-radius: 999px; border: 1px solid #3A3A3A; background: #121212; color: #F5F5F5; cursor: pointer; display: flex; align-items: center; justify-content: center">' + CLOSE + '</button>' +
+        '<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 64px">' +
+          '<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">' +
+            '<div style="flex: ' + flex + '; min-width: 260px; aspect-ratio: ' + ratio + '; max-height: 76vh; border-radius: 16px; overflow: hidden; background: #121212; position: relative">' +
+              (clip.full ? '<video src="' + esc(clip.full) + '" poster="' + esc(clip.poster) + '" controls autoplay playsinline style="width: 100%; height: 100%; object-fit: contain; display: block; background: #000"></video>' : '') +
+            '</div>' +
+            '<div style="flex: 999 1 360px; min-width: 0">' +
+              '<p style="margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: 3px; color: #A6A6A6"><span style="color: ' + RED + '">▌</span> CLIENTE · ' + esc((c.segment || '').toUpperCase()) + '</p>' +
+              '<div style="position: relative; display: inline-block">' +
+                '<h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 125%; font-size: clamp(48px, 6vw, 92px); line-height: 0.88; letter-spacing: -2px; text-transform: uppercase; color: #F5F5F5">' + esc(c.name) + '</h2>' +
+                '<div style="position: absolute; left: -6px; right: -12px; top: 47%; height: 6%; background: #050505"></div>' +
+              '</div>' +
+              '<p style="margin: 24px 0 0; font-size: 17px; line-height: 1.65; color: #B5B5B5; max-width: 520px">' + esc(c.about) + '</p>' +
+              '<div style="margin-top: 24px; padding: 18px 20px; border-radius: 14px; background: #121212; border: 1px solid #222222; max-width: 520px">' +
+                '<p style="margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #8A8A8A">SOBRE ESTE VÍDEO · ' + esc((clip.title || '').toUpperCase()) + '</p>' +
+                '<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #E6E6E6">' + esc(clip.campaign || '') + '</p>' +
+              '</div>' +
+              '<p style="margin: 28px 0 10px; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #6E6E6E">O QUE EU FIZ</p>' +
+              '<div style="display: flex; flex-wrap: wrap; gap: 8px">' + services + '</div>' +
+              '<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">' +
+                '<a href="#orcamento" data-close style="padding: 16px 26px; border-radius: 999px; background: ' + RED + '; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Quero algo assim</a>' +
+                '<a href="' + esc(c.insta) + '"' + (/^https?:/.test(c.insta) ? ' target="_blank" rel="noopener"' : ' data-close') + ' style="display: inline-flex; align-items: center; padding: 16px 26px; border-radius: 999px; background: #1A1A1A; color: #F5F5F5; text-decoration: none; font-weight: 600; font-size: 14px">' + esc(c.handle) + '</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          thumbs +
+        '</div>' +
+      '</div>';
+    document.body.classList.add('modal-open');
+    cmBox.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeClient); });
+    cmBox.querySelectorAll('[data-pick]').forEach(function (b) {
+      b.addEventListener('click', function () { openClient(ci, +b.getAttribute('data-pick')); });
+    });
+    var btn = cmBox.querySelector('button[data-close]'); if (btn) btn.focus();
+  }
+
+  // ---------- Vídeo solto (sem pasta) ----------
+  var vmBox = document.getElementById('video-modal');
+  function closeVideo() { vmBox.innerHTML = ''; document.body.classList.remove('modal-open'); }
+  function openVideo(item) {
+    var wide = item.ratio === '16 / 9';
+    var vstyle = wide ? 'width: 100%; max-width: 1200px; max-height: 80vh; aspect-ratio: 16 / 9; border-radius: 12px; background: #000'
+                      : 'height: 100%; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000';
+    vmBox.innerHTML =
+      '<div role="dialog" aria-modal="true" style="position: fixed; inset: 0; z-index: 50; background: rgba(5,5,5,0.94); display: flex; align-items: center; justify-content: center; padding: 24px">' +
+        '<button type="button" data-close aria-label="Fechar vídeo" style="position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 999px; border: 1px solid #3A3A3A; background: #121212; color: #F5F5F5; cursor: pointer; display: flex; align-items: center; justify-content: center">' + CLOSE + '</button>' +
+        '<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; height: 100%; max-height: 88vh">' +
+          '<video src="' + esc(item.full) + '" poster="' + esc(item.poster) + '" controls autoplay playsinline style="' + vstyle + '"></video>' +
+          '<div style="font-size: 14px; font-weight: 600; color: #F5F5F5">' + esc(item.client) + '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.classList.add('modal-open');
+    vmBox.querySelector('[data-close]').addEventListener('click', closeVideo);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (cmBox.innerHTML) closeClient();
+    if (vmBox.innerHTML) closeVideo();
+  });
+
+  // ---------- Brilho que segue o mouse ----------
+  var glow = document.getElementById('glow');
+  var page = document.getElementById('page');
+  if (glow && page && window.matchMedia('(hover: hover)').matches) {
+    page.addEventListener('mousemove', function (e) {
+      glow.style.opacity = '1';
+      glow.style.transform = 'translate(' + (e.clientX - 380) + 'px,' + (e.clientY - 380) + 'px)';
+    });
+    page.addEventListener('mouseleave', function () { glow.style.opacity = '0'; });
+  }
+})();

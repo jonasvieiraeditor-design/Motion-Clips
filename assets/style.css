@@ -1,0 +1,26 @@
+body{margin:0;background:#050505}
+a{color:#E6E6E6}a:hover{color:#FFFFFF}
+@keyframes jvL{from{transform:translateX(0)}to{transform:translateX(-720px)}}
+@keyframes jvR{from{transform:translateX(-720px)}to{transform:translateX(0)}}
+@keyframes jvD{to{stroke-dashoffset:-1990}}
+@keyframes jvFloat{0%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-26px) rotate(12deg)}100%{transform:translateY(0) rotate(0deg)}}
+@keyframes jvSpin{to{transform:rotate(360deg)}}
+.jvi{position:absolute;will-change:transform}
+.jvl{animation-name:jvL;animation-timing-function:linear;animation-iteration-count:infinite}
+.jvr{animation-name:jvR;animation-timing-function:linear;animation-iteration-count:infinite}
+.jvl.jvd{animation-name:jvL,jvD}
+.jvr.jvd{animation-name:jvR,jvD}
+.jvl,.jvr{will-change:transform;animation-duration:14s!important;animation-play-state:running!important}
+.jvl:nth-child(3n),.jvr:nth-child(3n){animation-duration:20s!important}
+.jvl:nth-child(3n+1),.jvr:nth-child(3n+1){animation-duration:11s!important}
+.jvl.jvd,.jvr.jvd{animation-duration:14s,5s!important}
+
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+.c-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .25s}
+.c-card:hover{transform:scale(1.03);border-color:#E3121B!important}
+.v-media{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.v-card:hover .v-media{transform:scale(1.03)}
+.row{scrollbar-width:thin;scrollbar-color:#3A3A3A transparent}
+body.modal-open{overflow:hidden}
+@media (hover:none){#glow{display:none}}
