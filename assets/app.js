@@ -239,4 +239,22 @@
       io.observe(it);
     });
   }
+
+  // ---------- Clique nos botões ----------
+  document.querySelectorAll('.btn-fx').forEach(function (btn) {
+    btn.addEventListener('pointerdown', function (e) {
+      var r = btn.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.4;
+      var rip = document.createElement('span');
+      rip.className = 'rip';
+      rip.style.width = rip.style.height = d + 'px';
+      rip.style.left = (e.clientX - r.left) + 'px';
+      rip.style.top = (e.clientY - r.top) + 'px';
+      btn.appendChild(rip);
+      setTimeout(function () { rip.remove(); }, 750);
+    });
+    btn.addEventListener('click', function () {
+      btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+      setTimeout(function () { btn.classList.remove('pop'); }, 520);
+    });
+  });
 })();

@@ -31,3 +31,14 @@ body.modal-open{overflow:hidden}
 .reveal.in{opacity:1;transform:none}
 .c-card,.v-card .v-media{transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1),border-color .5s ease!important}
 @media (hover:none),(prefers-reduced-motion:reduce){#glow{display:none}.reveal{opacity:1!important;transform:none!important}}
+/* botões com animação */
+.btn-fx{position:relative;overflow:hidden;isolation:isolate;transform:translateZ(0);transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .45s ease,background-color .3s ease!important;-webkit-tap-highlight-color:transparent}
+.btn-fx::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.btn-fx:hover{transform:translateY(-3px);box-shadow:0 12px 30px -8px rgba(227,18,27,.6),0 0 0 1px rgba(255,59,59,.35)}
+.btn-fx:hover::before{transform:translateX(120%)}
+.btn-fx:active{transform:translateY(0) scale(.95);transition-duration:.12s!important}
+.btn-fx .rip{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.35);transform:translate(-50%,-50%) scale(0);animation:rip .7s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.btn-fx.pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(.93)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.btn-fx,.btn-fx::before{transition:none!important}.btn-fx.pop,.btn-fx .rip{animation:none}}
