@@ -202,14 +202,41 @@
     if (vmBox.innerHTML) closeVideo();
   });
 
-  // ---------- Brilho que segue o mouse ----------
+  // ---------- Luz suave que acompanha o mouse ----------
   var glow = document.getElementById('glow');
-  var page = document.getElementById('page');
-  if (glow && page && window.matchMedia('(hover: hover)').matches) {
-    page.addEventListener('mousemove', function (e) {
-      glow.style.opacity = '1';
-      glow.style.transform = 'translate(' + (e.clientX - 380) + 'px,' + (e.clientY - 380) + 'px)';
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (glow && window.matchMedia('(hover: hover)').matches && !calm) {
+    var tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, on = false, raf = 0;
+    function tick() {
+      x += (tx - x) * 0.07;
+      y += (ty - y) * 0.07;
+      glow.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) translate(-50%,-50%)';
+      raf = (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) ? requestAnimationFrame(tick) : 0;
+    }
+    document.addEventListener('mousemove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!on) { on = true; glow.classList.add('on'); }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { on = false; glow.classList.remove('on'); });
+  }
+
+  // ---------- Entrada suave das seções ----------
+  if ('IntersectionObserver' in window && !calm) {
+    var items = document.querySelectorAll('section:not(#topo) > *, #clients-grid > *, .row > *');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          var t = en.target; t.classList.add('in'); io.unobserve(t);
+          setTimeout(function () { t.classList.remove('reveal', 'in'); t.style.transitionDelay = ''; }, 1400);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (it, i) {
+      it.classList.add('reveal');
+      var sib = it.parentNode ? Array.prototype.indexOf.call(it.parentNode.children, it) : 0;
+      it.style.transitionDelay = Math.min(sib, 6) * 70 + 'ms';
+      io.observe(it);
     });
-    page.addEventListener('mouseleave', function () { glow.style.opacity = '0'; });
   }
 })();
