@@ -107,7 +107,7 @@
   var lastFocus = null;
   function closeClient() {
     cmBox.innerHTML = '';
-    document.body.classList.remove('modal-open');
+    if (!gBox || !gBox.innerHTML) document.body.classList.remove('modal-open');
     if (lastFocus) lastFocus.focus();
   }
   function openClient(ci, clipIndex) {
@@ -179,13 +179,13 @@
 
   // ---------- Vídeo solto (sem pasta) ----------
   var vmBox = document.getElementById('video-modal');
-  function closeVideo() { vmBox.innerHTML = ''; document.body.classList.remove('modal-open'); }
+  function closeVideo() { vmBox.innerHTML = ''; if (!document.getElementById('gallery-modal').innerHTML) document.body.classList.remove('modal-open'); }
   function openVideo(item) {
     var wide = item.ratio === '16 / 9';
     var vstyle = wide ? 'width: 100%; max-width: 1200px; max-height: 80vh; aspect-ratio: 16 / 9; border-radius: 12px; background: #000'
                       : 'height: 100%; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000';
     vmBox.innerHTML =
-      '<div role="dialog" aria-modal="true" style="position: fixed; inset: 0; z-index: 50; background: rgba(5,5,5,0.94); display: flex; align-items: center; justify-content: center; padding: 24px">' +
+      '<div role="dialog" aria-modal="true" style="position: fixed; inset: 0; z-index: 65; background: rgba(5,5,5,0.94); display: flex; align-items: center; justify-content: center; padding: 24px">' +
         '<button type="button" data-close aria-label="Fechar vídeo" style="position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 999px; border: 1px solid #3A3A3A; background: #121212; color: #F5F5F5; cursor: pointer; display: flex; align-items: center; justify-content: center">' + CLOSE + '</button>' +
         '<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; height: 100%; max-height: 88vh">' +
           '<video src="' + esc(item.full) + '" poster="' + esc(item.poster) + '" controls autoplay playsinline style="' + vstyle + '"></video>' +
@@ -198,8 +198,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (cmBox.innerHTML) closeClient();
-    if (vmBox.innerHTML) closeVideo();
+    if (vmBox.innerHTML) { closeVideo(); e.preventDefault(); }
+    else if (cmBox.innerHTML) { closeClient(); e.preventDefault(); }
   });
 
   // ---------- Luz suave que acompanha o mouse ----------
@@ -256,5 +256,61 @@
       btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
       setTimeout(function () { btn.classList.remove('pop'); }, 520);
     });
+  });
+
+  // ---------- Galeria "Ver todos" ----------
+  var gBox = document.getElementById('gallery-modal');
+  function allItems(kind) {
+    var out = [];
+    S.clients.forEach(function (c, ci) {
+      c.clips.forEach(function (k, j) {
+        var wide = k.ratio === '16 / 9';
+        if ((kind === 'longs') === wide && k.preview) out.push({ ci: ci, cl: j, client: c.name, title: k.title, poster: k.poster, preview: k.preview, wide: wide });
+      });
+    });
+    if (kind === 'longs') S.longs.forEach(function (v) {
+      if (v.ci === undefined) out.push({ item: v, client: v.client, title: v.kind, poster: v.poster, preview: v.preview, wide: true });
+    });
+    return out;
+  }
+  function closeGallery() { gBox.innerHTML = ''; if (!cmBox.innerHTML && !vmBox.innerHTML) document.body.classList.remove('modal-open'); }
+  function openGallery(kind) {
+    var list = allItems(kind), wide = kind === 'longs';
+    gBox.innerHTML =
+      '<div role="dialog" aria-modal="true" aria-label="Todos os vídeos" class="gal" style="position: fixed; inset: 0; z-index: 55; background: rgba(5,5,5,0.985); backdrop-filter: blur(8px); overflow-y: auto">' +
+        '<button type="button" data-close aria-label="Fechar" style="position: fixed; top: 16px; right: 16px; z-index: 2; width: 48px; height: 48px; border-radius: 999px; border: 1px solid #3A3A3A; background: #121212; color: #F5F5F5; cursor: pointer; display: flex; align-items: center; justify-content: center">' + CLOSE + '</button>' +
+        '<div style="max-width: 1360px; margin: 0 auto; padding: 72px 24px 80px">' +
+          '<p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 3px; color: #A6A6A6"><span style="color: ' + RED + '">▌</span> ' + list.length + ' VÍDEOS</p>' +
+          '<h2 style="margin: 0 0 36px; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(36px, 5vw, 64px); line-height: 0.95; text-transform: uppercase; color: #F5F5F5">' + (wide ? 'Outros formatos' : 'Reels') + '</h2>' +
+          '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(' + (wide ? '320px' : '190px') + ', 1fr)); gap: 22px 18px">' +
+          list.map(function (it, i) {
+            return '<a href="#" data-i="' + i + '" class="v-card g-card" style="position: relative; z-index: 41; text-decoration: none; color: #E6E6E6; animation: gIn .6s cubic-bezier(.22,.61,.36,1) both; animation-delay: ' + Math.min(i, 14) * 45 + 'ms">' +
+              '<div class="v-media" style="position: relative; aspect-ratio: ' + (wide ? '16 / 9' : '9 / 16') + '; border-radius: 12px; background: #1A1A1A; overflow: hidden; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black)">' +
+                (it.poster ? '<img src="' + esc(it.poster) + '" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">' : '') +
+              '</div>' +
+              '<div style="margin-top: 10px; font-size: 14px; font-weight: 600">' + esc(it.client) + '</div>' +
+              '<div style="margin-top: 2px; font-size: 12px; color: #8A8A8A">' + esc(it.title || '') + '</div>' +
+            '</a>';
+          }).join('') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.classList.add('modal-open');
+    gBox.querySelector('[data-close]').addEventListener('click', closeGallery);
+    gBox.querySelectorAll('.g-card').forEach(function (a) {
+      var it = list[+a.getAttribute('data-i')];
+      hoverPreview(a, a.querySelector('.v-media'), it.preview);
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (it.item) openVideo(it.item); else openClient(it.ci, it.cl);
+      });
+    });
+    gBox.querySelector('[data-close]').focus();
+  }
+  document.querySelectorAll('[data-gallery]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); openGallery(a.getAttribute('data-gallery')); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !e.defaultPrevented && gBox.innerHTML) closeGallery();
   });
 })();

@@ -42,3 +42,5 @@ body.modal-open{overflow:hidden}
 .btn-fx.pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
 @keyframes pop{0%{transform:scale(.93)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.btn-fx,.btn-fx::before{transition:none!important}.btn-fx.pop,.btn-fx .rip{animation:none}}
+@keyframes gIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.see-all{transition:color .3s ease}.see-all:hover{color:#F5F5F5!important}
