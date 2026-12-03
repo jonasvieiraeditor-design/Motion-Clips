@@ -45,7 +45,6 @@
         '</div>' +
         '<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px">' +
           '<span style="font-size: 13px; color: #A6A6A6">' + esc(c.tagline) + '</span>' +
-          '<span style="font-size: 13px; font-weight: 600; color: #F5F5F5; white-space: nowrap">Ver projeto →</span>' +
         '</div>' +
       '</a>'
     );
