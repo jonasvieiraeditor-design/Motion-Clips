@@ -57,7 +57,12 @@ window.SITE = {
             campaign: 'Short de dica rápida pra Windows 10 e 11: como ligar o modo Não incomodar pra nenhuma notificação travar o jogo. Gravação de tela com zoom e cursor destacado em cada clique, legenda grande embaixo e fechamento chamando pro Discord.' },
           { title: 'Explicativo do Optimizer', ratio: '16 / 9', preview: 'media/jotah-explicativo-preview.mp4', poster: 'media/jotah-explicativo-capa.jpg', full: 'media/jotah-explicativo-completo.mp4',
             campaign: 'Vídeo explicativo do Jotah Optimizer todo em motion, com interface limpa em azul e branco. Mostra o antes e depois de FPS, explica com transparência o que depende do PC e o que depende do servidor, e fecha pedindo pra pessoa comentar a dúvida dela.' }
-        ] }
+        ] },
+      { card: false, name: 'Batismo', segment: 'Evento', tagline: 'Cobertura de batismo', about: 'Cobertura de um culto de batismo, registrando o louvor, a palavra e a emoção de quem desceu às águas.', services: ['Edição do evento', 'Legendas', 'Tratamento de cor'], handle: '@ulissesrochab', insta: 'https://www.instagram.com/ulissesrochab/',
+        clips: [
+          { title: 'Batismo', ratio: '16 / 9', preview: 'media/batismo-preview.mp4', poster: 'media/batismo-capa.jpg', full: 'media/batismo-completo.mp4',
+            campaign: 'Edição em clima de filme, com barras de cinema, trechos da pregação legendados e o foco na alegria de cada pessoa saindo da água. O objetivo foi passar a emoção do dia e eternizar esse momento.' }
+        ] },
     ],
   reels: [
       { client: 'Oli Hop · Halloween', kind: 'REELS', ci: 0, cl: 1, preview: 'media/oli-hop-halloween-preview.mp4', poster: 'media/oli-hop-halloween-capa.jpg', full: 'media/oli-hop-halloween-completo.mp4' },
@@ -67,6 +72,7 @@ window.SITE = {
     ],
   longs: [
       { client: 'Formatura Larissa', kind: 'Formatura', ci: 3, cl: 0, ratio: '16 / 9', preview: 'media/formatura-larissa-preview.mp4', poster: 'media/formatura-larissa-capa.jpg', full: 'media/formatura-larissa-completo.mp4' },
+      { client: 'Batismo', kind: 'Evento', ci: 7, cl: 0, ratio: '16 / 9', preview: 'media/batismo-preview.mp4', poster: 'media/batismo-capa.jpg', full: 'media/batismo-completo.mp4' },
       { client: 'RIFI x NEW Móveis', kind: 'Vlog de evento', ci: 4, cl: 0, ratio: '16 / 9', preview: 'media/rifi-new-preview.mp4', poster: 'media/rifi-new-capa.jpg', full: 'media/rifi-new-completo.mp4' },
       { client: 'Motion Clips', kind: 'Gameplay', ci: 5, cl: 0, ratio: '16 / 9', preview: 'media/canal-preview.mp4', poster: 'media/canal-capa.jpg', full: 'media/canal-completo.mp4' },
       { client: 'Lucas Lira', kind: 'Humor', ratio: '16 / 9', preview: 'media/lucas-lira-preview.mp4', poster: 'media/lucas-lira-capa.jpg', full: 'media/lucas-lira-completo.mp4' },
