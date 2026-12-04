@@ -71,11 +71,11 @@ window.SITE = {
       { client: 'Jotah Store · Dica rápida', kind: 'SHORTS', ci: 6, cl: 0, preview: 'media/jotah-short-preview.mp4', poster: 'media/jotah-short-capa.jpg', full: 'media/jotah-short-completo.mp4' },
     ],
   longs: [
-      { client: 'Formatura Larissa', kind: 'Formatura', ci: 3, cl: 0, ratio: '16 / 9', preview: 'media/formatura-larissa-preview.mp4', poster: 'media/formatura-larissa-capa.jpg', full: 'media/formatura-larissa-completo.mp4' },
       { client: 'Batismo', kind: 'Evento', ci: 7, cl: 0, ratio: '16 / 9', preview: 'media/batismo-preview.mp4', poster: 'media/batismo-capa.jpg', full: 'media/batismo-completo.mp4' },
+      { client: 'Formatura Larissa', kind: 'Formatura', ci: 3, cl: 0, ratio: '16 / 9', preview: 'media/formatura-larissa-preview.mp4', poster: 'media/formatura-larissa-capa.jpg', full: 'media/formatura-larissa-completo.mp4' },
       { client: 'RIFI x NEW Móveis', kind: 'Vlog de evento', ci: 4, cl: 0, ratio: '16 / 9', preview: 'media/rifi-new-preview.mp4', poster: 'media/rifi-new-capa.jpg', full: 'media/rifi-new-completo.mp4' },
-      { client: 'Motion Clips', kind: 'Gameplay', ci: 5, cl: 0, ratio: '16 / 9', preview: 'media/canal-preview.mp4', poster: 'media/canal-capa.jpg', full: 'media/canal-completo.mp4' },
-      { client: 'Lucas Lira', kind: 'Humor', ratio: '16 / 9', preview: 'media/lucas-lira-preview.mp4', poster: 'media/lucas-lira-capa.jpg', full: 'media/lucas-lira-completo.mp4' },
       { client: 'Jotah Store', kind: 'Explicativo', ci: 6, cl: 1, ratio: '16 / 9', preview: 'media/jotah-explicativo-preview.mp4', poster: 'media/jotah-explicativo-capa.jpg', full: 'media/jotah-explicativo-completo.mp4' },
+      { client: 'Lucas Lira', kind: 'Humor', ratio: '16 / 9', preview: 'media/lucas-lira-preview.mp4', poster: 'media/lucas-lira-capa.jpg', full: 'media/lucas-lira-completo.mp4' },
+      { client: 'Motion Clips', kind: 'Gameplay', ci: 5, cl: 0, ratio: '16 / 9', preview: 'media/canal-preview.mp4', poster: 'media/canal-capa.jpg', full: 'media/canal-completo.mp4' },
     ]
 };

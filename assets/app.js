@@ -267,9 +267,18 @@
         if ((kind === 'longs') === wide && k.preview) out.push({ ci: ci, cl: j, client: c.name, title: k.title, poster: k.poster, preview: k.preview, wide: wide });
       });
     });
-    if (kind === 'longs') S.longs.forEach(function (v) {
-      if (v.ci === undefined) out.push({ item: v, client: v.client, title: v.kind, poster: v.poster, preview: v.preview, wide: true });
-    });
+    if (kind === 'longs') {
+      S.longs.forEach(function (v) {
+        if (v.ci === undefined) out.push({ item: v, client: v.client, title: v.kind, poster: v.poster, preview: v.preview, wide: true });
+      });
+      var rank = S.longs.map(function (v) { return v.client; });
+      out.forEach(function (it, i) { it._i = i; });
+      out.sort(function (x, y) {
+        var rx = rank.indexOf(x.client), ry = rank.indexOf(y.client);
+        if (rx < 0) rx = 99; if (ry < 0) ry = 99;
+        return rx - ry || x._i - y._i;
+      });
+    }
     return out;
   }
   function closeGallery() { gBox.innerHTML = ''; if (!cmBox.innerHTML && !vmBox.innerHTML) document.body.classList.remove('modal-open'); }
