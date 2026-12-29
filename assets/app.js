@@ -251,15 +251,29 @@
   if (items.length && 'IntersectionObserver' in window) {
     var rio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var it = en.target.__it; rio.unobserve(en.target);
-        var el = it.el;
-        el.style.transitionDelay = (0.18 + it.k * 0.12).toFixed(2) + 's';
-        el.classList.add('in');
-        setTimeout(function () { el.classList.remove('sx', 'sx-t', 'in'); el.style.transitionDelay = ''; }, 1700 + it.k * 120);
+        if (en.isIntersecting) show(en.target.__it);
       });
     }, { rootMargin: '0px 0px -28% 0px', threshold: 0 });
-    items.forEach(function (it) { if (!it.media) it.el.classList.add('sx-t'); it.el.__it = it; rio.observe(it.el); });
+    var rioLow = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { rioLow.unobserve(en.target); show(en.target.__it); } });
+    }, { threshold: 0.35 });
+    function show(it) {
+      if (it.shown) return; it.shown = true; rio.unobserve(it.el); rioLow.unobserve(it.el);
+      var el = it.el;
+      el.style.transitionDelay = (0.18 + it.k * 0.12).toFixed(2) + 's';
+      el.classList.add('in');
+      setTimeout(function () { el.classList.remove('sx', 'sx-t', 'in'); el.style.transitionDelay = ''; }, 1700 + it.k * 120);
+    }
+    var maxY0 = document.documentElement.scrollHeight - innerHeight;
+    items.forEach(function (it) {
+      if (!it.media) it.el.classList.add('sx-t'); it.el.__it = it;
+      var lowest = it.el.getBoundingClientRect().top + scrollY - maxY0;
+      if (lowest > innerHeight * 0.7) rioLow.observe(it.el); else rio.observe(it.el);
+    });
+    addEventListener('scroll', function () {
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 40)
+        items.forEach(function (it) { if (!it.shown && it.el.getBoundingClientRect().top < innerHeight) show(it); });
+    }, { passive: true });
   } else items.forEach(function (it) { it.el.classList.remove('sx'); });
 
   // ---------- Clique nos botões ----------
