@@ -54,3 +54,9 @@ body.modal-open{overflow:hidden}
 .pool-logo::after{content:"";display:block;height:6px;width:46%;margin:18px auto 0;background:linear-gradient(90deg,transparent,#8B3DFF,#B47CFF,#8B3DFF,transparent);border-radius:6px;box-shadow:0 0 24px rgba(139,61,255,.8)}
 a:has(>.pool-mini){text-decoration:none}.pool-mini{font-family:Archivo,sans-serif;font-weight:900;font-stretch:125%;font-size:26px;letter-spacing:.02em;color:#F5F5F5;text-shadow:0 0 16px rgba(139,61,255,.7)}
 @media (prefers-reduced-motion:reduce){.pool-bg{animation:none}}
+/* sem seleção de texto */
+html,body{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:default}
+img,video{-webkit-user-drag:none;user-drag:none}
+a,button,[role=button],.c-card,.v-card{cursor:pointer}
+input,textarea{-webkit-user-select:text;user-select:text;cursor:text}
+::selection{background:transparent}
