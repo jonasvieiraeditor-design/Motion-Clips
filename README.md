@@ -1,8 +1,8 @@
-# Motion Clips · Portfólio Jonas Vieira
+# POOL · Portfólio de edição de vídeo
 
-Site estático (HTML, CSS e JS puros), publicado no Cloudflare Pages.
+Site estático (HTML, CSS e JS puros), publicado no Cloudflare.
 
 - `index.html`: estrutura da página
-- `assets/data.js`: lista de clientes, reels e outros formatos (é aqui que entram vídeos novos)
+- `assets/data.js`: clientes, reels e outros formatos
 - `assets/style.css` e `assets/app.js`: visual e comportamento
-- `media/`: vídeos, prévias e capas (cada arquivo com no máximo 25 MB)
+- `media/`: vídeos, prévias e capas (máximo 25 MB por arquivo)
