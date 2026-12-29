@@ -84,7 +84,7 @@ input,textarea{-webkit-user-select:text;user-select:text;cursor:text}
 @media (max-width:700px){.sc-stick{min-height:auto;padding:80px 16px}.sc-frame{padding:6px}.sc-bar{display:none}}
 
 /* ===== aparições estilo apresentação ===== */
-.sx{opacity:0;transform:translate3d(0,34px,0) scale(.965);transition:opacity 1s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.22,.61,.36,1),filter 1s ease!important;will-change:opacity,transform}
+.sx{opacity:0;transform:translate3d(0,40px,0) scale(.96);transition:opacity 1.2s cubic-bezier(.22,.61,.36,1),transform 1.3s cubic-bezier(.22,.61,.36,1),filter 1.2s ease!important;will-change:opacity,transform}
 .sx.sx-t{filter:blur(8px)}
 .sx.in{opacity:1;transform:none;filter:none}
 .intro header{animation:inTop 1s cubic-bezier(.22,.61,.36,1) .1s both}

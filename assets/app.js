@@ -254,11 +254,11 @@
         if (!en.isIntersecting) return;
         var it = en.target.__it; rio.unobserve(en.target);
         var el = it.el;
-        el.style.transitionDelay = (it.k * 0.09).toFixed(2) + 's';
+        el.style.transitionDelay = (0.18 + it.k * 0.12).toFixed(2) + 's';
         el.classList.add('in');
-        setTimeout(function () { el.classList.remove('sx', 'sx-t', 'in'); el.style.transitionDelay = ''; }, 1300 + it.k * 90);
+        setTimeout(function () { el.classList.remove('sx', 'sx-t', 'in'); el.style.transitionDelay = ''; }, 1700 + it.k * 120);
       });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    }, { rootMargin: '0px 0px -28% 0px', threshold: 0 });
     items.forEach(function (it) { if (!it.media) it.el.classList.add('sx-t'); it.el.__it = it; rio.observe(it.el); });
   } else items.forEach(function (it) { it.el.classList.remove('sx'); });
 
@@ -350,7 +350,7 @@
   if (sc && 'IntersectionObserver' in window) {
     var vio2 = new IntersectionObserver(function (en) {
       if (en[0].isIntersecting) { sc.classList.add('on'); vio2.disconnect(); }
-    }, { threshold: 0.25 });
+    }, { threshold: 0.5 });
     vio2.observe(sc);
   } else if (sc) sc.classList.add('on');
 
