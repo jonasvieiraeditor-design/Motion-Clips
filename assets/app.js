@@ -203,7 +203,7 @@
 
   // ---------- Luz suave que acompanha o mouse ----------
   var glow = document.getElementById('glow');
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var calm = false;
   if (glow && window.matchMedia('(hover: hover)').matches && !calm) {
     var tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, on = false, raf = 0;
     function tick() {
@@ -221,7 +221,7 @@
   }
 
   // ---------- Entrada da página e aparições ligadas ao scroll ----------
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still = false;
   var logo = document.querySelector('.pool-logo');
   if (logo && !still) {
     logo.setAttribute('aria-label', logo.textContent);
@@ -356,7 +356,7 @@
 
   // ---------- Vitrine: animação ligada ao scroll ----------
   var sc = document.getElementById('vitrine');
-  if (sc && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (sc && !false) {
     var st = sc.querySelector('.sc-stick'), pend = false;
     var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
     var lerp = function (a, b, t) { return a + (b - a) * t; };
