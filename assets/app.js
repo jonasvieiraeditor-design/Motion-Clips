@@ -247,31 +247,20 @@
   }
   var items = [];
   groups.forEach(function (g) { g.forEach(function (el, i) { items.push({ el: el, k: i, done: false, media: !!el.querySelector('img,video') }); el.classList.add('sx'); }); });
-  var tick2 = false;
-  function scrub() {
-    tick2 = false;
-    var vh = innerHeight, maxY = document.documentElement.scrollHeight - vh;
-    items.forEach(function (it) {
-      var top = it.el.getBoundingClientRect().top;
-      var start = vh * 0.96 + it.k * 34, end = vh * 0.58 + it.k * 34;
-      var lowest = top - (maxY - scrollY);
-      if (lowest > end - 4) { end = lowest + 4; start = Math.max(end + 120, Math.min(start, end + vh * 0.38)); }
-      var p = (start - top) / (start - end); p = p < 0 ? 0 : p > 1 ? 1 : p;
-      var e = 1 - Math.pow(1 - p, 3);
-      if (e >= 0.999) {
-        if (!it.done) { it.done = true; it.el.style.opacity = ''; it.el.style.transform = ''; it.el.style.filter = ''; it.el.classList.remove('sx'); }
-        return;
-      }
-      if (it.done) { it.done = false; it.el.classList.add('sx'); }
-      it.el.style.opacity = e.toFixed(3);
-      it.el.style.transform = 'translate3d(0,' + ((1 - e) * 30).toFixed(1) + 'px,0) scale(' + (0.96 + 0.04 * e).toFixed(4) + ')';
-      it.el.style.filter = it.media ? '' : (e < 0.98 ? 'blur(' + ((1 - e) * 8).toFixed(1) + 'px)' : '');
-    });
-  }
-  if (items.length) {
-    addEventListener('scroll', function () { if (!tick2) { tick2 = true; requestAnimationFrame(scrub); } }, { passive: true });
-    addEventListener('resize', scrub); scrub();
-  }
+  // cada item aparece por completo, com animação própria, quando entra na tela
+  if (items.length && 'IntersectionObserver' in window) {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var it = en.target.__it; rio.unobserve(en.target);
+        var el = it.el;
+        el.style.transitionDelay = (it.k * 0.09).toFixed(2) + 's';
+        el.classList.add('in');
+        setTimeout(function () { el.classList.remove('sx', 'sx-t', 'in'); el.style.transitionDelay = ''; }, 1300 + it.k * 90);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    items.forEach(function (it) { if (!it.media) it.el.classList.add('sx-t'); it.el.__it = it; rio.observe(it.el); });
+  } else items.forEach(function (it) { it.el.classList.remove('sx'); });
 
   // ---------- Clique nos botões ----------
   document.querySelectorAll('.btn-fx').forEach(function (btn) {
@@ -356,31 +345,14 @@
     if (e.key === 'Escape' && !e.defaultPrevented && gBox.innerHTML) closeGallery();
   });
 
-  // ---------- Vitrine: animação ligada ao scroll ----------
+  // ---------- Vitrine: a tela levanta sozinha quando aparece ----------
   var sc = document.getElementById('vitrine');
-  if (sc && !false) {
-    var st = sc.querySelector('.sc-stick'), pend = false;
-    var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
-    var lerp = function (a, b, t) { return a + (b - a) * t; };
-    function upd() {
-      pend = false;
-      var r = sc.getBoundingClientRect(), span = sc.offsetHeight - innerHeight;
-      var p = Math.min(1, Math.max(0, -r.top / (span * 0.75)));
-      var e = ease(p);
-      st.style.setProperty('--rx', lerp(38, 0, e).toFixed(2));
-      st.style.setProperty('--fs', lerp(0.84, 1, e).toFixed(3));
-      st.style.setProperty('--fy', lerp(120, 0, e).toFixed(1));
-      st.style.setProperty('--vb', lerp(0.35, 1, e).toFixed(3));
-      st.style.setProperty('--vs', lerp(0.6, 1.05, e).toFixed(3));
-      st.style.setProperty('--ao', lerp(0.35, 1, e).toFixed(3));
-      st.style.setProperty('--as', lerp(0.8, 1.05, e).toFixed(3));
-      st.style.setProperty('--sh', lerp(-100, 120, Math.min(1, p * 1.3)).toFixed(1));
-      st.style.setProperty('--ho', lerp(1, 0.15, Math.max(0, (p - 0.55) / 0.45)).toFixed(3));
-      st.style.setProperty('--hy', lerp(0, -40, e).toFixed(1));
-    }
-    addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(upd); } }, { passive: true });
-    addEventListener('resize', upd); upd();
-  }
+  if (sc && 'IntersectionObserver' in window) {
+    var vio2 = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { sc.classList.add('on'); vio2.disconnect(); }
+    }, { threshold: 0.25 });
+    vio2.observe(sc);
+  } else if (sc) sc.classList.add('on');
 
   // ---------- Scroll suave ----------
   if (window.Lenis) {
