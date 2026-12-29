@@ -321,4 +321,30 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !e.defaultPrevented && gBox.innerHTML) closeGallery();
   });
+
+  // ---------- Vitrine: animação ligada ao scroll ----------
+  var sc = document.getElementById('vitrine');
+  if (sc && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var st = sc.querySelector('.sc-stick'), pend = false;
+    var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+    var lerp = function (a, b, t) { return a + (b - a) * t; };
+    function upd() {
+      pend = false;
+      var r = sc.getBoundingClientRect(), span = sc.offsetHeight - innerHeight;
+      var p = Math.min(1, Math.max(0, -r.top / (span * 0.75)));
+      var e = ease(p);
+      st.style.setProperty('--rx', lerp(38, 0, e).toFixed(2));
+      st.style.setProperty('--fs', lerp(0.84, 1, e).toFixed(3));
+      st.style.setProperty('--fy', lerp(120, 0, e).toFixed(1));
+      st.style.setProperty('--vb', lerp(0.35, 1, e).toFixed(3));
+      st.style.setProperty('--vs', lerp(0.6, 1.05, e).toFixed(3));
+      st.style.setProperty('--ao', lerp(0.35, 1, e).toFixed(3));
+      st.style.setProperty('--as', lerp(0.8, 1.05, e).toFixed(3));
+      st.style.setProperty('--sh', lerp(-100, 120, Math.min(1, p * 1.3)).toFixed(1));
+      st.style.setProperty('--ho', lerp(1, 0.15, Math.max(0, (p - 0.55) / 0.45)).toFixed(3));
+      st.style.setProperty('--hy', lerp(0, -40, e).toFixed(1));
+    }
+    addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener('resize', upd); upd();
+  }
 })();
