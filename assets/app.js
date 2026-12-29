@@ -384,7 +384,7 @@
 
   // ---------- Scroll suave ----------
   if (window.Lenis) {
-    var lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true, syncTouch: false });
+    var lenis = new Lenis({ lerp: 0.045, wheelMultiplier: 0.75, smoothWheel: true, syncTouch: true, syncTouchLerp: 0.06, touchInertiaExponent: 1.8 });
     window.__lenis = lenis;
     (function loop(t) { lenis.raf(t); requestAnimationFrame(loop); })(performance.now());
     new MutationObserver(function () {
