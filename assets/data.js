@@ -46,11 +46,6 @@ window.SITE = {
           { title: 'Closet: organização interna', preview: 'media/new-closet-preview.mp4', poster: 'media/new-closet-capa.jpg', full: 'media/new-closet-completo.mp4',
             campaign: 'Vídeo de feed sobre a composição interna de um closet. Ela apresenta o projeto, a câmera passeia por cabideiros, gavetas e iluminação, e transições com um círculo verde da marca ligam as cenas até o convite final pro cliente fazer o seu projeto.' }
         ] },
-      { card: false, name: 'Motion Clips', segment: 'Canal próprio', tagline: 'Gameplay e cortes', about: 'Meu próprio canal, onde eu gravo, edito e publico. É o meu laboratório pra testar ritmo, efeitos e humor.', services: ['Gravação', 'Edição', 'Efeitos', 'Memes'], handle: '@EDTJonasVieira', insta: 'https://youtube.com/@EDTJonasVieira',
-        clips: [
-          { title: 'Corte de gameplay', ratio: '16 / 9', preview: 'media/canal-preview.mp4', poster: 'media/canal-capa.jpg', full: 'media/canal-completo.mp4',
-            campaign: 'Conteúdo construído a partir de gameplay, com memes e efeitos inseridos no ritmo certo para manter a atenção do público do início ao fim.' }
-        ] },
       { card: false, name: 'Jotah Store', segment: 'Tecnologia', tagline: 'Otimização de PC', about: 'Loja do Jotah Optimizer, sistema que tira lag, input lag e stutter do PC pra quem joga. Faço os vídeos explicativos em motion e os shorts de dicas rápidas.', services: ['Motion', 'Explicativo', 'Shorts', 'Gravação de tela'], handle: '@jotahstore', insta: 'https://www.instagram.com/jotahstore/',
         clips: [
           { title: 'Dica rápida: Não incomodar', preview: 'media/jotah-short-preview.mp4', poster: 'media/jotah-short-capa.jpg', full: 'media/jotah-short-completo.mp4',
@@ -68,14 +63,13 @@ window.SITE = {
       { client: 'Oli Hop · Halloween', kind: 'REELS', ci: 0, cl: 1, preview: 'media/oli-hop-halloween-preview.mp4', poster: 'media/oli-hop-halloween-capa.jpg', full: 'media/oli-hop-halloween-completo.mp4' },
       { client: 'Jhonny Brito · Lei Felca', kind: 'REELS', ci: 1, cl: 1, preview: 'media/jhonny-adultizacao-preview.mp4', poster: 'media/jhonny-adultizacao-capa.jpg', full: 'media/jhonny-adultizacao-completo.mp4' },
       { client: 'Bem Me Quero · Como chegar', kind: 'DRONE', ci: 2, cl: 3, preview: 'media/bmq-como-chegar-preview.mp4', poster: 'media/bmq-como-chegar-capa.jpg', full: 'media/bmq-como-chegar-completo.mp4' },
-      { client: 'Jotah Store · Dica rápida', kind: 'SHORTS', ci: 6, cl: 0, preview: 'media/jotah-short-preview.mp4', poster: 'media/jotah-short-capa.jpg', full: 'media/jotah-short-completo.mp4' },
+      { client: 'Jotah Store · Dica rápida', kind: 'SHORTS', ci: 5, cl: 0, preview: 'media/jotah-short-preview.mp4', poster: 'media/jotah-short-capa.jpg', full: 'media/jotah-short-completo.mp4' },
     ],
   longs: [
-      { client: 'Batismo', kind: 'Evento', ci: 7, cl: 0, ratio: '16 / 9', preview: 'media/batismo-preview.mp4', poster: 'media/batismo-capa.jpg', full: 'media/batismo-completo.mp4' },
+      { client: 'Batismo', kind: 'Evento', ci: 6, cl: 0, ratio: '16 / 9', preview: 'media/batismo-preview.mp4', poster: 'media/batismo-capa.jpg', full: 'media/batismo-completo.mp4' },
       { client: 'Formatura Larissa', kind: 'Formatura', ci: 3, cl: 0, ratio: '16 / 9', preview: 'media/formatura-larissa-preview.mp4', poster: 'media/formatura-larissa-capa.jpg', full: 'media/formatura-larissa-completo.mp4' },
       { client: 'RIFI x NEW Móveis', kind: 'Vlog de evento', ci: 4, cl: 0, ratio: '16 / 9', preview: 'media/rifi-new-preview.mp4', poster: 'media/rifi-new-capa.jpg', full: 'media/rifi-new-completo.mp4' },
-      { client: 'Jotah Store', kind: 'Explicativo', ci: 6, cl: 1, ratio: '16 / 9', preview: 'media/jotah-explicativo-preview.mp4', poster: 'media/jotah-explicativo-capa.jpg', full: 'media/jotah-explicativo-completo.mp4' },
+      { client: 'Jotah Store', kind: 'Explicativo', ci: 5, cl: 1, ratio: '16 / 9', preview: 'media/jotah-explicativo-preview.mp4', poster: 'media/jotah-explicativo-capa.jpg', full: 'media/jotah-explicativo-completo.mp4' },
       { client: 'Lucas Lira', kind: 'Humor', ratio: '16 / 9', preview: 'media/lucas-lira-preview.mp4', poster: 'media/lucas-lira-capa.jpg', full: 'media/lucas-lira-completo.mp4' },
-      { client: 'Motion Clips', kind: 'Gameplay', ci: 5, cl: 0, ratio: '16 / 9', preview: 'media/canal-preview.mp4', poster: 'media/canal-capa.jpg', full: 'media/canal-completo.mp4' },
     ]
 };
