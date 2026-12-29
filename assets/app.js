@@ -78,7 +78,7 @@
       '</a>'
     );
     a.addEventListener('click', function (e) { e.preventDefault(); openItem(r); });
-    hoverPreview(a, a.querySelector('.v-media'), r.preview);
+    if (r.preview) a.setAttribute('data-preview', r.preview);
     reelsRow.appendChild(a);
   });
 
@@ -97,7 +97,7 @@
       '</a>'
     );
     a.addEventListener('click', function (e) { e.preventDefault(); openItem(v); });
-    hoverPreview(a, a.querySelector('.v-media'), v.preview);
+    if (v.preview) a.setAttribute('data-preview', v.preview);
     longsRow.appendChild(a);
   });
 
@@ -139,7 +139,7 @@
         '</div>';
     }
     cmBox.innerHTML =
-      '<div role="dialog" aria-modal="true" aria-label="' + esc(c.name) + '" style="position: fixed; inset: 0; z-index: 60; background: rgba(5,5,5,0.97); overflow-y: auto">' +
+      '<div data-lenis-prevent role="dialog" aria-modal="true" aria-label="' + esc(c.name) + '" style="position: fixed; inset: 0; z-index: 60; background: rgba(5,5,5,0.97); overflow-y: auto">' +
         '<button type="button" data-close aria-label="Fechar" style="position: fixed; top: 16px; right: 16px; z-index: 2; width: 48px; height: 48px; border-radius: 999px; border: 1px solid #3A3A3A; background: #121212; color: #F5F5F5; cursor: pointer; display: flex; align-items: center; justify-content: center">' + CLOSE + '</button>' +
         '<div style="max-width: 1160px; margin: 0 auto; padding: 72px 24px 64px">' +
           '<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">' +
@@ -184,7 +184,7 @@
     var vstyle = wide ? 'width: 100%; max-width: 1200px; max-height: 80vh; aspect-ratio: 16 / 9; border-radius: 12px; background: #000'
                       : 'height: 100%; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000';
     vmBox.innerHTML =
-      '<div role="dialog" aria-modal="true" style="position: fixed; inset: 0; z-index: 65; background: rgba(5,5,5,0.94); display: flex; align-items: center; justify-content: center; padding: 24px">' +
+      '<div data-lenis-prevent role="dialog" aria-modal="true" style="position: fixed; inset: 0; z-index: 65; background: rgba(5,5,5,0.94); display: flex; align-items: center; justify-content: center; padding: 24px">' +
         '<button type="button" data-close aria-label="Fechar vídeo" style="position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 999px; border: 1px solid #3A3A3A; background: #121212; color: #F5F5F5; cursor: pointer; display: flex; align-items: center; justify-content: center">' + CLOSE + '</button>' +
         '<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; height: 100%; max-height: 88vh">' +
           '<video src="' + esc(item.full) + '" poster="' + esc(item.poster) + '" controls autoplay playsinline style="' + vstyle + '"></video>' +
@@ -246,14 +246,16 @@
     var cta = document.getElementById('orcamento'); if (cta) addGroup(cta.children);
   }
   var items = [];
-  groups.forEach(function (g) { g.forEach(function (el, i) { items.push({ el: el, k: i, done: false }); el.classList.add('sx'); }); });
+  groups.forEach(function (g) { g.forEach(function (el, i) { items.push({ el: el, k: i, done: false, media: !!el.querySelector('img,video') }); el.classList.add('sx'); }); });
   var tick2 = false;
   function scrub() {
     tick2 = false;
-    var vh = innerHeight;
+    var vh = innerHeight, maxY = document.documentElement.scrollHeight - vh;
     items.forEach(function (it) {
       var top = it.el.getBoundingClientRect().top;
       var start = vh * 0.96 + it.k * 34, end = vh * 0.58 + it.k * 34;
+      var lowest = top - (maxY - scrollY);
+      if (lowest > end - 4) { end = lowest + 4; start = Math.max(end + 120, Math.min(start, end + vh * 0.38)); }
       var p = (start - top) / (start - end); p = p < 0 ? 0 : p > 1 ? 1 : p;
       var e = 1 - Math.pow(1 - p, 3);
       if (e >= 0.999) {
@@ -263,7 +265,7 @@
       if (it.done) { it.done = false; it.el.classList.add('sx'); }
       it.el.style.opacity = e.toFixed(3);
       it.el.style.transform = 'translate3d(0,' + ((1 - e) * 30).toFixed(1) + 'px,0) scale(' + (0.96 + 0.04 * e).toFixed(4) + ')';
-      it.el.style.filter = e < 0.98 ? 'blur(' + ((1 - e) * 10).toFixed(2) + 'px) brightness(' + (0.35 + 0.65 * e).toFixed(3) + ')' : '';
+      it.el.style.filter = it.media ? '' : (e < 0.98 ? 'blur(' + ((1 - e) * 8).toFixed(1) + 'px)' : '');
     });
   }
   if (items.length) {
@@ -317,7 +319,7 @@
   function openGallery(kind) {
     var list = allItems(kind), wide = kind === 'longs';
     gBox.innerHTML =
-      '<div role="dialog" aria-modal="true" aria-label="Todos os vídeos" class="gal" style="position: fixed; inset: 0; z-index: 55; background: rgba(5,5,5,0.985); backdrop-filter: blur(8px); overflow-y: auto">' +
+      '<div data-lenis-prevent role="dialog" aria-modal="true" aria-label="Todos os vídeos" class="gal" style="position: fixed; inset: 0; z-index: 55; background: rgba(5,5,5,0.985); backdrop-filter: blur(8px); overflow-y: auto">' +
         '<button type="button" data-close aria-label="Fechar" style="position: fixed; top: 16px; right: 16px; z-index: 2; width: 48px; height: 48px; border-radius: 999px; border: 1px solid #3A3A3A; background: #121212; color: #F5F5F5; cursor: pointer; display: flex; align-items: center; justify-content: center">' + CLOSE + '</button>' +
         '<div style="max-width: 1360px; margin: 0 auto; padding: 72px 24px 80px">' +
           '<p style="margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 3px; color: #A6A6A6"><span style="color: ' + RED + '">▌</span> ' + list.length + ' VÍDEOS</p>' +
@@ -378,5 +380,46 @@
     }
     addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(upd); } }, { passive: true });
     addEventListener('resize', upd); upd();
+  }
+
+  // ---------- Scroll suave ----------
+  if (window.Lenis) {
+    var lenis = new Lenis({ lerp: 0.08, wheelMultiplier: 0.9, smoothWheel: true, syncTouch: false });
+    window.__lenis = lenis;
+    (function loop(t) { lenis.raf(t); requestAnimationFrame(loop); })(performance.now());
+    new MutationObserver(function () {
+      if (document.body.classList.contains('modal-open')) lenis.stop(); else lenis.start();
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.hasAttribute('data-gallery') || e.defaultPrevented) return;
+      var id = a.getAttribute('href'); if (id.length < 2) return;
+      var t = document.querySelector(id); if (!t) return;
+      e.preventDefault(); lenis.scrollTo(t, { offset: -20, duration: 1.6 });
+    });
+  }
+
+  // ---------- Prévias tocando sozinhas quando o card aparece ----------
+  if ('IntersectionObserver' in window) {
+    var playing = new Map();
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var card = en.target, media = card.querySelector('.v-media'), src = card.getAttribute('data-preview');
+        if (!media || !src) return;
+        if (en.isIntersecting && en.intersectionRatio > 0.6) {
+          if (playing.has(card)) return;
+          var v = document.createElement('video');
+          v.src = src; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+          v.className = 'auto-prev';
+          media.appendChild(v); playing.set(card, v);
+          v.addEventListener('playing', function () { v.classList.add('on'); });
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+        } else if (playing.has(card)) {
+          var old = playing.get(card); playing.delete(card); old.classList.remove('on');
+          setTimeout(function () { old.pause(); old.remove(); }, 500);
+        }
+      });
+    }, { threshold: [0, 0.6, 1] });
+    document.querySelectorAll('#reels-row > a, #longs-row > a').forEach(function (a) { vio.observe(a); });
   }
 })();
