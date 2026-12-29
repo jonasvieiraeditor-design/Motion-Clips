@@ -243,7 +243,7 @@
     addGroup(document.querySelectorAll('#longs-row > a'));
     var sb = document.querySelector('#sobre > div > div');
     if (sb) { addGroup(Array.prototype.filter.call(sb.children, function (c) { return c.tagName === 'P'; })); addGroup(sb.querySelectorAll(':scope > div > span')); }
-    var cta = document.getElementById('orcamento'); if (cta) addGroup(cta.children);
+    var cta = document.getElementById('orcamento'); if (cta) addGroup([cta]);
   }
   var items = [];
   groups.forEach(function (g) { g.forEach(function (el, i) { items.push({ el: el, k: i, done: false, media: !!el.querySelector('img,video') }); el.classList.add('sx'); }); });
@@ -363,8 +363,9 @@
   var sc = document.getElementById('vitrine');
   if (sc && 'IntersectionObserver' in window) {
     var vio2 = new IntersectionObserver(function (en) {
-      if (en[0].isIntersecting) { sc.classList.add('on'); vio2.disconnect(); }
-    }, { threshold: 0.5 });
+      var e0 = en[0];
+      if (e0.intersectionRatio >= 0.5 || (e0.isIntersecting && e0.boundingClientRect.top < 0)) { sc.classList.add('on'); vio2.disconnect(); }
+    }, { threshold: [0, 0.1, 0.5] });
     vio2.observe(sc);
   } else if (sc) sc.classList.add('on');
 
