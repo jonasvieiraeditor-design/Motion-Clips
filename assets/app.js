@@ -236,7 +236,7 @@
   if (!still) {
     ['#clientes', '#reels', '#videos'].forEach(function (id) {
       var sec = document.querySelector(id); if (!sec) return;
-      var head = sec.firstElementChild; if (head) addGroup(head.children);
+      var head = sec.querySelector('.sh'); if (head) addGroup(head.children);
     });
     addGroup(document.querySelectorAll('#clients-grid > a'));
     addGroup(document.querySelectorAll('#reels-row > a'));
@@ -253,7 +253,7 @@
     var vh = innerHeight;
     items.forEach(function (it) {
       var top = it.el.getBoundingClientRect().top;
-      var start = vh * 0.98 + it.k * 26, end = vh * 0.62 + it.k * 26;
+      var start = vh * 0.96 + it.k * 34, end = vh * 0.58 + it.k * 34;
       var p = (start - top) / (start - end); p = p < 0 ? 0 : p > 1 ? 1 : p;
       var e = 1 - Math.pow(1 - p, 3);
       if (e >= 0.999) {
@@ -262,8 +262,8 @@
       }
       if (it.done) { it.done = false; it.el.classList.add('sx'); }
       it.el.style.opacity = e.toFixed(3);
-      it.el.style.transform = 'translate3d(0,' + ((1 - e) * 46).toFixed(1) + 'px,0) scale(' + (0.965 + 0.035 * e).toFixed(4) + ')';
-      it.el.style.filter = e < 0.98 ? 'blur(' + ((1 - e) * 8).toFixed(2) + 'px)' : '';
+      it.el.style.transform = 'translate3d(0,' + ((1 - e) * 30).toFixed(1) + 'px,0) scale(' + (0.96 + 0.04 * e).toFixed(4) + ')';
+      it.el.style.filter = e < 0.98 ? 'blur(' + ((1 - e) * 10).toFixed(2) + 'px) brightness(' + (0.35 + 0.65 * e).toFixed(3) + ')' : '';
     });
   }
   if (items.length) {

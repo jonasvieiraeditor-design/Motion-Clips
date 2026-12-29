@@ -100,3 +100,10 @@ input,textarea{-webkit-user-select:text;user-select:text;cursor:text}
 @keyframes inUp{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes inTop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
 @keyframes inBg{from{opacity:0;transform:scale(1.12)}to{opacity:.7;transform:scale(1.02)}}
+
+/* cabeçalho de seção estilo slide */
+.sh{text-align:center;max-width:760px;margin:0 auto 34px;padding:0 24px;display:flex;flex-direction:column;align-items:center}
+.sh-k{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:4px;color:#A6A6A6}.sh-k span{color:#8B3DFF}
+.sh-t{margin:0;font-family:Archivo,sans-serif;font-weight:900;font-stretch:115%;font-size:clamp(32px,4.2vw,56px);line-height:1;color:#F5F5F5;letter-spacing:-.01em}
+.sh-s{margin:14px 0 0;font-size:16px;line-height:1.6;color:#9A9A9A;max-width:520px}
+.sh .see-all{margin-top:14px;font-size:13px;color:#B47CFF;padding:8px 0;text-decoration:none}
